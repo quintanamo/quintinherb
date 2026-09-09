@@ -1,13 +1,4 @@
 const PROJECTS = {
-    'Algorithms in Rust': {
-        name: 'Algorithms in Rust',
-        languages: ['Rust'],
-        date: '2024',
-        description: 'I was interested in learning Rust and wanted to brush up on some of the algorithms I learned in college, so I migrated some old projects into a consolidated Rust project with automated unit testing via GitHub Actions.',
-        github: 'https://github.com/quintanamo/algorithms-in-rust',
-        download: '',
-        view: ''
-    },
     'Quindows95': {
         name: 'Quindows95',
         languages: ['HTML', 'CSS', 'JavaScript'],
