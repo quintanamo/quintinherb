@@ -1,12 +1,12 @@
 const PROJECTS = {
     'Quindows95': {
         name: 'Quindows95',
-        languages: ['HTML', 'CSS', 'JavaScript'],
-        date: '2022',
+        languages: ['HTML', 'CSS', 'JavaScript', 'C', 'C++'],
+        date: '2022 (Revamped in 2026)',
         description: 'I decided to try to replicate the design of Windows 95 within a web page as a fun, lighthearted vanity project.  I may continue to add "applications" to it as time goes on if I ever need a quick project to fill my spare time.',
         github: '',
         download: '',
-        view: 'https://quintinherb.net/Quindows95'
+        view: 'https://95.quintinherb.net'
     },
     'Checkbox Snake': {
         name: 'Checkbox Snake',
