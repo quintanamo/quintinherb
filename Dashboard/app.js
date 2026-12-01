@@ -5,6 +5,8 @@ import {
   BACKGROUND_IMAGE,
   BACKGROUND_IMAGE_OPACITY,
   CALENDAR_EMBED_URL,
+  CALENDAR_THEME,
+  CALENDAR_INVERT_COLORS,
   IDLE_MS,
   DRIFT_AMPLITUDE_PX,
 } from './config.js';
@@ -171,13 +173,25 @@ function applyBackground() {
   bgEl.style.backgroundPosition = 'center';
 }
 
+function buildCalendarEmbedUrl(baseUrl) {
+  const url = new URL(baseUrl.trim());
+  for (const [key, value] of Object.entries(CALENDAR_THEME ?? {})) {
+    if (value == null || value === '') continue;
+    const param =
+      key === 'bgcolor' ? `#${String(value).replace(/^#/, '')}` : String(value);
+    url.searchParams.set(key, param);
+  }
+  return url.toString();
+}
+
 function setupCalendar() {
   if (!CALENDAR_EMBED_URL?.trim()) {
     calendarSection.classList.add('hidden');
     return;
   }
   calendarSection.classList.remove('hidden');
-  calendarIframe.src = CALENDAR_EMBED_URL.trim();
+  calendarIframe.src = buildCalendarEmbedUrl(CALENDAR_EMBED_URL);
+  calendarIframe.classList.toggle('calendar-iframe--invert', Boolean(CALENDAR_INVERT_COLORS));
 }
 
 // --- Idle screensaver: drift + breathing dim ---
