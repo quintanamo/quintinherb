@@ -1,0 +1,266 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #f4f0ff;
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      135deg,
+      #1a0a2e 0%,
+      #2d1b4e 25%,
+      #4c2a85 55%,
+      #6b3fa0 78%,
+      #8b5cf6 100%
+    );
+  background-size: cover;
+  background-position: center;
+}
+
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 5, 30, 0.35) 0%,
+    rgba(15, 5, 30, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.screensaver-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: #0a0614;
+  opacity: 0;
+  transition: opacity 4s ease-in-out;
+}
+
+.screensaver-dim.active {
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  max-width: 1100px;
+  margin: 0 auto;
+  will-change: transform;
+}
+
+.header {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.greeting {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.1rem;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #f4f0ff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    border-color 0.2s ease;
+}
+
+.app-btn:hover,
+.app-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.35);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.app-btn:active {
+  transform: translateY(0);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.weather-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .weather-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .weather-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.weather-day {
+  text-align: center;
+  padding: 0.65rem 0.35rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.weather-day .day-name {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.weather-day .icon {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0.15rem 0;
+}
+
+.weather-day .temps {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+.weather-day .temps .high {
+  font-weight: 600;
+}
+
+.weather-day .temps .low {
+  opacity: 0.75;
+}
+
+.weather-day .precip {
+  margin: 0.2rem 0 0;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.weather-status {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.weather-retry {
+  margin-top: 0.5rem;
+  color: #c4b5fd;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.weather-location {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.calendar-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 75%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.calendar-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    will-change: auto;
+  }
+
+  .screensaver-dim {
+    transition-duration: 6s;
+  }
+
+  .app-btn {
+    transition: none;
+  }
+}

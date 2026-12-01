@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="robots"
+      content="noindex, nofollow, noarchive, nosnippet"
+    />
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="bg" class="bg" role="presentation"></div>
+    <div id="screensaver-dim" class="screensaver-dim" aria-hidden="true"></div>
+
+    <div id="content" class="content">
+      <header class="header">
+        <h1 id="greeting" class="greeting"></h1>
+      </header>
+
+      <main class="main">
+        <nav id="links" class="links" aria-label="Quick launch apps"></nav>
+
+        <section class="weather-card glass" aria-labelledby="weather-heading">
+          <h2 id="weather-heading" class="section-title">Weekly forecast</h2>
+          <div id="weather" class="weather">
+            <p class="weather-status" id="weather-status">Loading weather…</p>
+          </div>
+        </section>
+
+        <section id="calendar-section" class="calendar-card glass hidden" aria-labelledby="calendar-heading">
+          <h2 id="calendar-heading" class="section-title">Calendar</h2>
+          <div class="calendar-frame-wrap">
+            <iframe
+              id="calendar-iframe"
+              class="calendar-iframe"
+              title="Google Calendar"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
